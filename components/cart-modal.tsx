@@ -14,7 +14,7 @@ type Props = {
 };
 
 // ⚠️ CAMBIÁ ESTE NÚMERO
-const PHONE = "5493436959359";
+const PHONE = "5493433005942";
 
 export function CartModal({ isOpen, onClose }: Props) {
   const { cart, removeFromCart, clearCart, getTotal } = useCart();

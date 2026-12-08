@@ -26,7 +26,7 @@ export function AddToCartButton({ product }: Props) {
     const el = confettiRef.current;
     if (!el) return;
 
-    const colors = ["#74ACDF", "#FFFFFF", "#FFD700"];
+    const colors = ["#275140", "#dcceb6", "#11332c"];
 
     for (let i = 0; i < 12; i++) {
       const piece = document.createElement("span");

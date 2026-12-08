@@ -149,13 +149,4 @@ export const productImages = [
     image: "/images/Accesorios/pava-plegable.png",
   },
 
-  // MUNDIALERA
-  {
-    category: "MUNDIALERA",
-    image: "/images/MUNDIALERA/mate-mundial.png",
-  },
-  {
-    category: "MUNDIALERA",
-    image: "/images/MUNDIALERA/matera-mundial.png",
-  },
 ];

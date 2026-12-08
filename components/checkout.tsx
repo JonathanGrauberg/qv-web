@@ -6,7 +6,7 @@ import QRCode from "react-qr-code";
 export function Checkout() {
   const { cart, getTotal } = useCart();
 
-  const phone = "5493436959359";
+  const phone = "5493433005942";
 
   function generateMessage() {
     let message = "Hola! Quiero quedar verde:\n\n";

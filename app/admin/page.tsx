@@ -17,6 +17,7 @@ export default function AdminPage() {
   const [featured, setFeatured] = useState(false);
   const [sale, setSale] = useState(false);
   const [outOfStock, setOutOfStock] = useState(false);
+  const [christmas, setChristmas] = useState(false);
 
   const [discount, setDiscount] = useState(0);
 
@@ -56,6 +57,10 @@ export default function AdminPage() {
       outOfStock: true,
     }),
 
+    ...(christmas && {
+      christmas: true,
+    }),
+
     ...(discount > 0 && {
       discount: Number(discount),
     }),
@@ -69,6 +74,7 @@ export default function AdminPage() {
     setFeatured(false);
     setSale(false);
     setOutOfStock(false);
+    setChristmas(false);
     setOptionsText("");
   };
 
@@ -190,6 +196,17 @@ export default function AdminPage() {
                 }
               />
               Agotado
+            </label>
+
+            <label className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={christmas}
+                onChange={() =>
+                  setChristmas(!christmas)
+                }
+              />
+              Navideño 🎅
             </label>
 
           </div>

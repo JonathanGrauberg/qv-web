@@ -1,5 +1,4 @@
 export const categories = [
-  "MUNDIALERA",
   "Mates",
   "Bombillas",
   "Materas",

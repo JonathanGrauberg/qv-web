@@ -17,14 +17,6 @@ const initialProducts = [
     thumb: "/images/mate-3.jpg",
   },
   {
-    id: 1,
-    name: "EDICION MUNDIALERA!",
-    description:
-      "Edición limitada mundialera 🇦🇷 El combo perfecto para vivir cada partido con el mejor mate.",
-    image: "/images/edicion-mundial.png",
-    thumb: "/images/mate-2.jpg",
-  },
-  {
     id: 2,
     name: "Torpedo Alpaca Cincelada",
     price: "$34.000",
@@ -85,12 +77,12 @@ export function Hero() {
             className="text-center lg:text-left"
           >
             <p className="mb-2 text-sm font-medium uppercase tracking-widest text-muted-foreground">
-              Ya sabés que regalarle a tu viejo para..
+              Ya sabés qué regalar estas fiestas..
             </p>
 
             <h1 className="mb-6 font-display text-5xl leading-tight tracking-tight md:text-7xl lg:text-8xl">
-              <span className="text-foreground">{"El día del "}</span>
-              <span className="mt-[-10] text-verde-oscuro">PADRE</span>
+              <span className="text-foreground">{"Una Navidad bien "}</span>
+              <span className="mt-[-10] text-verde-oscuro">MATERA</span>
             </h1>
 
             {/* CONTENIDO */}

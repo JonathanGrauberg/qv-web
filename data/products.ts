@@ -8,7 +8,8 @@ export type Product = {
   featured?: boolean;
   outOfStock?: boolean;
   discount?: number; // porcentaje
-  sale?: boolean; 
+  sale?: boolean;
+  christmas?: boolean; // gorrito navideño en la tarjeta
 };
 
 export const products: Product[] = [
@@ -49,6 +50,7 @@ export const products: Product[] = [
     options: ["Alpaca", "Cincelado", "Negro"],
     discount: 15,
     sale: true,
+    christmas: true,
   },
   {
     id: 5,
@@ -141,6 +143,7 @@ export const products: Product[] = [
     featured: true,
     sale: true,
     discount: 10,
+    christmas: true,
   },
   {
     id: 20,
@@ -204,6 +207,7 @@ export const products: Product[] = [
     price: 60000,
     image: "/images/materas/cuero-premium.png",
     options: ["100% Cuero"],
+    christmas: true,
   },
   {
     id: 25,
@@ -326,26 +330,5 @@ export const products: Product[] = [
     options: ["Pila Incluida", "Color Negro"],
   },
 
-  //MUNDIALERA
-  {
-    id: 31,
-    name: "MATE MUNDIALERO",
-    category: "MUNDIALERA",
-    price: 54444,
-    image: "/images/MUNDIALERA/mate-mundial.png",
-    options: ["Imperial"],
-    sale: true,
-    discount: 10,
-  },
-  {
-    id: 32,
-    name: "MATERA MUNDIALERA",
-    category: "MUNDIALERA",
-    price: 21222,
-    image: "/images/MUNDIALERA/matera-mundial.png",
-    options: ["simil"],
-    sale: true,
-    discount: 10,
-  },
   
 ];
