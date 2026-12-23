@@ -149,4 +149,148 @@ export const productImages = [
     image: "/images/Accesorios/pava-plegable.png",
   },
 
+  {
+    category: "Mates",
+    image: "/images/mates/algarrobo-acero.jpg",
+  },
+  {
+    category: "Mates",
+    image: "/images/mates/algarrobo-cincelado.jpg",
+  },
+  {
+    category: "Mates",
+    image: "/images/mates/algarrobo-mixto.jpg",
+  },
+  {
+    category: "Mates",
+    image: "/images/mates/criollo-base-acero.jpg",
+  },
+  {
+    category: "Mates",
+    image: "/images/mates/criollo-base-cuero.jpg",
+  },
+  {
+    category: "Mates",
+    image: "/images/mates/criollo-base-pelos.jpg",
+  },
+  {
+    category: "Mates",
+    image: "/images/mates/galleta-cuero-crudo.jpg",
+  },
+  {
+    category: "Mates",
+    image: "/images/mates/imperial-animal-print.jpg",
+  },
+  {
+    category: "Mates",
+    image: "/images/mates/imperial-color.jpg",
+  },
+  {
+    category: "Mates",
+    image: "/images/mates/imperial-cuero-crudo.jpg",
+  },
+  {
+    category: "Mates",
+    image: "/images/mates/imperial-deluxe-acero.jpg",
+  },
+  {
+    category: "Mates",
+    image: "/images/mates/imperial-fleje-guarda.jpg",
+  },
+  {
+    category: "Mates",
+    image: "/images/mates/imperial-pampa.jpg",
+  },
+  {
+    category: "Mates",
+    image: "/images/mates/imperial-repujado.jpg",
+  },
+  {
+    category: "Mates",
+    image: "/images/mates/imperial-roma.jpg",
+  },
+  {
+    category: "Mates",
+    image: "/images/mates/mate-acero-termico.jpg",
+  },
+  {
+    category: "Mates",
+    image: "/images/mates/mate-termico.jpg",
+  },
+  {
+    category: "Mates",
+    image: "/images/mates/porito-patas-alpaca.jpg",
+  },
+  {
+    category: "Mates",
+    image: "/images/mates/torpedo-joyera-acero-base.jpg",
+  },
+  {
+    category: "Mates",
+    image: "/images/mates/torpedo-joyera-acero.jpg",
+  },
+  {
+    category: "Mates",
+    image: "/images/mates/torpedo-joyera-alpaca-base.jpg",
+  },
+  {
+    category: "Mates",
+    image: "/images/mates/torpedo-joyera-alpaca.jpg",
+  },
+  {
+    category: "Mates",
+    image: "/images/mates/torpedo-lacre.jpg",
+  },
+  {
+    category: "Mates",
+    image: "/images/mates/torpedo-pampa.jpg",
+  },
+  {
+    category: "Bombillas",
+    image: "/images/bombillas/420-619.jpg",
+  },
+  {
+    category: "Bombillas",
+    image: "/images/bombillas/acero-lisa.jpg",
+  },
+  {
+    category: "Bombillas",
+    image: "/images/bombillas/bombillon-alpaca-premium.jpg",
+  },
+  {
+    category: "Bombillas",
+    image: "/images/bombillas/bombillon-alpaca-sm.jpg",
+  },
+  {
+    category: "Bombillas",
+    image: "/images/bombillas/bombillon-alpaca.jpg",
+  },
+  {
+    category: "Bombillas",
+    image: "/images/bombillas/bombillon-mixto.jpg",
+  },
+  {
+    category: "Bombillas",
+    image: "/images/bombillas/bombillon-pico-bronce.jpg",
+  },
+  {
+    category: "Bombillas",
+    image: "/images/bombillas/n400.jpg",
+  },
+  {
+    category: "Materas",
+    image: "/images/materas/cuero-pelos.jpg",
+  },
+  {
+    category: "Materas",
+    image: "/images/materas/premium-simple.jpg",
+  },
+  {
+    category: "Termos",
+    image: "/images/termos/termolar.jpg",
+  },
+  {
+    category: "Accesorios",
+    image: "/images/Accesorios/caja-presentacion.jpg",
+  },
 ];
