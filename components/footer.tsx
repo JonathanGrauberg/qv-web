@@ -50,19 +50,19 @@ export function Footer() {
 
   return (
     <>
-      <footer className="border-t border-border bg-card pt-16 pb-8">
-        <div className="mx-auto max-w-7xl px-4">
-          <div className="mb-12 grid gap-8 md:grid-cols-2 lg:grid-cols-5">
+      <footer className="bg-tinta pt-16 pb-8">
+        <div className="mx-auto max-w-7xl px-4 md:px-8">
+          <div className="mb-12 grid gap-10 md:grid-cols-2 lg:grid-cols-5">
 
             {/* LOGO */}
             <div className="lg:col-span-2">
               <Link href="/" className="mb-4 inline-block">
                 <Image
-                  src="/images/logo-pill-qv-claro.png"
+                  src="/images/qv-logo-claro.png"
                   alt="Quedé Verde"
-                  width={180}
-                  height={60}
-                  className="h-16 w-auto"
+                  width={200}
+                  height={120}
+                  className="h-20 w-auto"
                 />
               </Link>
               <p className="mb-6 max-w-sm text-sm text-muted-foreground">
@@ -77,7 +77,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground hover:bg-verde-claro hover:text-white transition-colors"
+                  className="flex h-10 w-10 items-center justify-center rounded-md border border-linea text-muted-foreground transition-colors hover:border-salvia hover:text-beige"
                 >
                   <social.icon className="h-5 w-5" />
                 </a>
@@ -87,13 +87,13 @@ export function Footer() {
 
             {/* PRODUCTOS */}
             <div>
-              <h4 className="mb-4 font-display text-lg">Productos</h4>
+              <h4 className="rotulo mb-5">Productos</h4>
               <ul className="space-y-2">
                 {productCategories.map((cat) => (
                   <li key={cat}>
                     <button
                       onClick={() => goToCategory(cat)}
-                      className="text-sm text-muted-foreground hover:text-foreground hover:underline transition-colors cursor-pointer"
+                      className="cursor-pointer text-sm text-beige/80 transition-colors hover:text-beige"
                     >
                       {cat}
                     </button>
@@ -104,13 +104,13 @@ export function Footer() {
 
             {/* EMPRESA */}
             <div>
-              <h4 className="mb-4 font-display text-lg">Empresa</h4>
+              <h4 className="rotulo mb-5">Empresa</h4>
               <ul className="space-y-2">
                 {empresaLinks.map((link) => (
                   <li key={link.label}>
                     <button
                       onClick={() => scrollToSection(link.section)}
-                      className="text-sm text-muted-foreground hover:text-foreground hover:underline transition-colors cursor-pointer"
+                      className="cursor-pointer text-sm text-beige/80 transition-colors hover:text-beige"
                     >
                       {link.label}
                     </button>
@@ -121,13 +121,13 @@ export function Footer() {
 
             {/* LEGAL */}
             <div>
-              <h4 className="mb-4 font-display text-lg">Legal</h4>
+              <h4 className="rotulo mb-5">Legal</h4>
               <ul className="space-y-2">
                 {(["terminos", "politicas", "devoluciones"] as const).map((key) => (
                   <li key={key}>
                     <button
                       onClick={() => setOpenModal(key)}
-                      className="text-sm text-muted-foreground hover:text-foreground hover:underline transition-colors cursor-pointer"
+                      className="cursor-pointer text-sm text-beige/80 transition-colors hover:text-beige"
                     >
                       {key === "terminos" && "Términos y condiciones"}
                       {key === "politicas" && "Política de privacidad"}
@@ -140,7 +140,7 @@ export function Footer() {
           </div>
 
           {/* BOTTOM */}
-          <div className="border-t border-border pt-6 text-sm text-muted-foreground flex flex-col md:flex-row justify-between gap-2">
+          <div className="flex flex-col justify-between gap-2 border-t border-linea pt-6 text-xs uppercase tracking-[0.14em] text-muted-foreground md:flex-row">
             <p>© {new Date().getFullYear()} Quedé Verde</p>
             <p>Hecho en Argentina 🇦🇷</p>
           </div>
@@ -150,21 +150,21 @@ export function Footer() {
       {/* MODAL LEGAL */}
       {openModal && (
         <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-4 sm:items-center"
           onClick={(e) => { if (e.target === e.currentTarget) setOpenModal(null); }}
         >
-          <div className="relative w-full max-w-2xl max-h-[85vh] flex flex-col rounded-2xl bg-white shadow-2xl overflow-hidden">
+          <div className="relative flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-linea bg-panel">
 
             {/* HEADER del modal */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 shrink-0">
-              <h2 className="text-base font-semibold text-gray-900">
+            <div className="flex shrink-0 items-center justify-between border-b border-linea px-6 py-4">
+              <h2 className="font-display text-2xl text-beige">
                 {openModal === "terminos" && "Términos y condiciones"}
                 {openModal === "politicas" && "Política de privacidad"}
                 {openModal === "devoluciones" && "Cambios y Devoluciones"}
               </h2>
               <button
                 onClick={() => setOpenModal(null)}
-                className="flex h-8 w-8 items-center justify-center rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition-colors"
+                className="flex h-8 w-8 items-center justify-center rounded-md border border-linea text-muted-foreground transition-colors hover:text-beige"
                 aria-label="Cerrar"
               >
                 <X className="h-4 w-4" />
@@ -172,7 +172,7 @@ export function Footer() {
             </div>
 
             {/* BODY scrolleable */}
-            <div className="overflow-y-auto px-6 py-6 text-sm text-gray-700 space-y-4 leading-relaxed">
+            <div className="space-y-4 overflow-y-auto px-6 py-6 text-sm leading-relaxed text-muted-foreground">
 
               {openModal === "terminos" && (
                 <>
@@ -229,13 +229,13 @@ export function Footer() {
                       text: "Cambio solo por defectos de fabricación comprobables."
                     },
                   ].map(({ title, text }) => (
-                    <div key={title} className="rounded-lg bg-gray-50 px-4 py-3">
-                      <p className="font-semibold text-gray-900 mb-1">{title}</p>
+                    <div key={title} className="rounded-md border border-linea bg-panel-2 px-4 py-3">
+                      <p className="mb-1 font-semibold text-beige">{title}</p>
                       <p>{text}</p>
                     </div>
                   ))}
 
-                  <p className="text-xs text-gray-400 pt-2">
+                  <p className="pt-2 text-xs text-muted-foreground">
                     * Es necesario presentar comprobante de compra. Los costos de envío no están
                     cubiertos salvo en casos de falla de fábrica.
                   </p>

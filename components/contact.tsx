@@ -1,282 +1,154 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Check } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, Check, Instagram, MapPin, MessageCircle } from "lucide-react";
 import emailjs from "@emailjs/browser";
 
+const datos = [
+  { icon: MessageCircle, titulo: "WhatsApp", texto: "343 300 5942", href: "https://wa.me/5493433005942" },
+  { icon: Instagram, titulo: "Instagram", texto: "@quedeverde.pna", href: "https://www.instagram.com/quedeverde.pna/" },
+  {
+    icon: MapPin,
+    titulo: "Showroom",
+    texto: "Buenos Aires 260, Paraná",
+    href: "https://www.google.com/maps/search/?api=1&query=Buenos%20Aires%20260%2C%20Paran%C3%A1%2C%20Entre%20R%C3%ADos",
+  },
+];
 
-/* =========================
-   TYPEWRITER
-========================= */
-function TypewriterText({ text, delay = 0 }: { text: string; delay?: number }) {
-  const [displayed, setDisplayed] = useState("");
-  const [started, setStarted] = useState(false);
+const campo =
+  "w-full rounded-md border border-linea bg-panel px-4 py-3 text-sm text-beige placeholder:text-muted-foreground outline-none transition-colors focus:border-salvia";
 
-  useEffect(() => {
-    const t = setTimeout(() => setStarted(true), delay);
-    return () => clearTimeout(t);
-  }, [delay]);
-
-  useEffect(() => {
-    if (!started) return;
-    setDisplayed("");
-    let i = 0;
-
-    const interval = setInterval(() => {
-      i++;
-      setDisplayed(text.slice(0, i));
-      if (i >= text.length) clearInterval(interval);
-    }, 35);
-
-    return () => clearInterval(interval);
-  }, [text, started]);
-
-  return <span>{displayed}</span>;
-}
-
-/* =========================
-   FLOATING ORBS
-========================= */
-function FloatingOrbs() {
-  return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      {[...Array(4)].map((_, i) => {
-        const size = 80 + i * 40;
-        const x = 20 + i * 18;
-        const y = 15 + i * 15;
-
-        return (
-          <motion.div
-            key={i}
-            className="absolute rounded-full"
-            style={{
-              width: size,
-              height: size,
-              left: `${x}%`,
-              top: `${y}%`,
-              background: `rgba(245, 240, 232, ${0.04 - i * 0.008})`,
-            }}
-            animate={{
-              x: [0, 15, -10, 8, 0],
-              y: [0, -12, 8, -6, 0],
-              scale: [1, 1.08, 0.95, 1.04, 1],
-            }}
-            transition={{
-              duration: 6 + i * 1.5,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
-        );
-      })}
-    </div>
-  );
-}
-
-/* =========================
-   ICON MORPH (BOTÓN DERECHO)
-========================= */
-function IconMorph({ isSubmitted }: { isSubmitted: boolean }) {
-  return (
-    <div className="relative w-14 h-14 flex items-center justify-center">
-      <AnimatePresence>
-        {isSubmitted &&
-          [0, 1, 2].map((i) => (
-            <motion.div
-              key={i}
-              className="absolute inset-0 rounded-full border-2 border-beige/40"
-              initial={{ scale: 0.5, opacity: 0.8 }}
-              animate={{ scale: 2.5 + i * 0.5, opacity: 0 }}
-              transition={{ duration: 0.9, delay: i * 0.12 }}
-            />
-          ))}
-      </AnimatePresence>
-
-      <motion.div
-        className="relative z-10 w-14 h-14 flex items-center justify-center rounded-full"
-        animate={{
-          rotate: isSubmitted ? [0, -10, 10, 0] : 0,
-          scale: isSubmitted ? [1, 1.1, 1] : 1,
-        }}
-        transition={{ duration: 0.5 }}
-      >
-        <AnimatePresence mode="wait">
-          {!isSubmitted ? (
-            <motion.div
-              key="arrow"
-              className="w-14 h-14 flex items-center justify-center rounded-full border-2 border-beige"
-              initial={{ scale: 0.5, rotate: -90, opacity: 0 }}
-              animate={{ scale: 1, rotate: 0, opacity: 1 }}
-              exit={{ scale: 0.3, rotate: 90, opacity: 0 }}
-            >
-              <ArrowRight className="h-6 w-6 text-beige" />
-            </motion.div>
-          ) : (
-            <motion.div
-              key="check"
-              className="w-14 h-14 flex items-center justify-center rounded-full bg-beige"
-              initial={{ scale: 0.3, rotate: -180, opacity: 0 }}
-              animate={{ scale: 1, rotate: 0, opacity: 1 }}
-              exit={{ scale: 0.3, rotate: 180, opacity: 0 }}
-            >
-              <Check className="h-6 w-6 text-verde-oscuro stroke-[3px]" />
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.div>
-    </div>
-  );
-}
-
-/* =========================
-   MAIN COMPONENT
-========================= */
 export function Contact() {
-  const [formState, setFormState] = useState({
-    name: "",
-    email: "",
-    message: "",
-    type: "cliente",
-  });
+  const [formState, setFormState] = useState({ name: "", email: "", message: "", type: "cliente" });
+  const [estado, setEstado] = useState<"idle" | "enviando" | "enviado" | "error">("idle");
 
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [titleKey, setTitleKey] = useState(0);
-  const timeoutRef = useRef<number | null>(null);
-
-const handleSubmit = (e: React.FormEvent) => {
-  e.preventDefault();
-
- emailjs
-  .send(
-    "service_zw5sudt",
-    "template_864uopk", // ✅ correcto ahora
-    {
-      name: formState.name,
-      email: formState.email,
-      type: formState.type,
-      message: formState.message,
-    },
-    "gBgx7V1bFvZfAmAXP"
-  )
-  .then(() => {
-    setIsSubmitted(true);
-    setTitleKey((k) => k + 1);
-
-    setTimeout(() => {
-      setIsSubmitted(false);
-      setTitleKey((k) => k + 1);
-    }, 3000);
-
-    setFormState({
-      name: "",
-      email: "",
-      message: "",
-      type: "cliente",
-    });
-  })
-  .catch((error) => {
-    console.error("Error completo:", error);
-  });
-};
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setEstado("enviando");
+    emailjs
+      .send(
+        "service_zw5sudt",
+        "template_864uopk",
+        { name: formState.name, email: formState.email, type: formState.type, message: formState.message },
+        "gBgx7V1bFvZfAmAXP"
+      )
+      .then(() => {
+        setEstado("enviado");
+        setFormState({ name: "", email: "", message: "", type: "cliente" });
+        setTimeout(() => setEstado("idle"), 4000);
+      })
+      .catch((error) => {
+        console.error("Error completo:", error);
+        setEstado("error");
+      });
+  };
 
   return (
-    <section id="contacto" className="py-20">
-      <div className="mx-auto max-w-7xl px-4">
-        <div className="grid gap-8 lg:grid-cols-2">
+    <section id="contacto" className="border-b border-linea">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 lg:grid-cols-12">
+        {/* IZQUIERDA */}
+        <div className="px-4 py-14 md:px-8 lg:col-span-5 lg:border-r lg:border-linea lg:py-20">
+          <p className="rotulo mb-6">Contacto</p>
+          <h2 className="font-display text-7xl leading-[0.85] text-beige md:text-8xl">
+            Charlemos
+            <br />
+            <span className="text-salvia">un mate</span>
+          </h2>
+          <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-muted-foreground">
+            Consultas, pedidos por mayor o grabados personalizados. Te respondemos lo antes posible.
+          </p>
 
-          {/* FORM */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            className="rounded-3xl border border-stone-800 bg-stone-900 p-8"
-          >
-            <h2 className="mb-6 text-3xl font-bold text-beige">
-              CONTACTO
-            </h2>
+          <ul className="mt-10 border-t border-linea">
+            {datos.map((d) => (
+              <li key={d.titulo} className="border-b border-linea">
+                <a
+                  href={d.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-4 py-4"
+                >
+                  <span className="flex h-10 w-10 items-center justify-center rounded-md bg-panel-2 text-salvia">
+                    <d.icon className="h-5 w-5" />
+                  </span>
+                  <span className="flex-1">
+                    <span className="rotulo block">{d.titulo}</span>
+                    <span className="text-beige">{d.texto}</span>
+                  </span>
+                  <ArrowRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-beige" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
-
-              <select
-                value={formState.type}
-                onChange={(e) =>
-                  setFormState({ ...formState, type: e.target.value })
-                }
-                className="w-full rounded-xl bg-stone-800 px-4 py-3 text-beige"
-              >
-                <option value="cliente">Cliente</option>
-                <option value="proveedor">Proveedor</option>
-              </select>
-
-              <input
-                type="text"
-                placeholder="Nombre"
-                value={formState.name}
-                onChange={(e) =>
-                  setFormState({ ...formState, name: e.target.value })
-                }
-                className="w-full rounded-xl bg-stone-800 px-4 py-3 text-beige"
-                required
-              />
-
-              <input
-                type="email"
-                placeholder="Email"
-                value={formState.email}
-                onChange={(e) =>
-                  setFormState({ ...formState, email: e.target.value })
-                }
-                className="w-full rounded-xl bg-stone-800 px-4 py-3 text-beige"
-                required
-              />
-
-              <textarea
-                placeholder="Mensaje"
-                value={formState.message}
-                onChange={(e) =>
-                  setFormState({ ...formState, message: e.target.value })
-                }
-                className="w-full rounded-xl bg-stone-800 px-4 py-3 text-beige"
-                rows={4}
-                required
-              />
-
-              <button className="w-full rounded-xl bg-verde-claro py-3 text-beige font-semibold hover:bg-verde-oscuro">
-                Enviar
-              </button>
-            </form>
-          </motion.div>
-
-          {/* RIGHT PANEL */}
-          <motion.div className="relative flex flex-col justify-center rounded-3xl bg-verde-claro p-8 overflow-hidden">
-            <FloatingOrbs />
-
-            <div className="relative z-10">
-              <div className="mb-6">
-                <IconMorph isSubmitted={isSubmitted} />
-              </div>
-
-              <h3
-                key={titleKey}
-                className="mb-4 text-4xl font-bold text-beige"
-              >
-                <TypewriterText
-                  text={isSubmitted ? "Mensaje Enviado!" : "Gracias!"}
-                />
-              </h3>
-
-              <p className="text-beige/80">
-                <TypewriterText
-                  text={
-                    isSubmitted
-                      ? "Se abrirá tu correo para enviarlo."
-                      : "Te respondemos lo antes posible."
-                  }
-                />
-              </p>
+        {/* FORMULARIO */}
+        <div className="border-t border-linea px-4 py-14 md:px-8 lg:col-span-7 lg:border-t-0 lg:px-14 lg:py-20">
+          <p className="rotulo mb-6">Envianos un mensaje</p>
+          <form onSubmit={handleSubmit} className="grid gap-3 md:grid-cols-2">
+            <div className="flex gap-2 md:col-span-2">
+              {[
+                { v: "cliente", t: "Soy cliente" },
+                { v: "proveedor", t: "Soy proveedor" },
+              ].map((o) => (
+                <button
+                  type="button"
+                  key={o.v}
+                  onClick={() => setFormState({ ...formState, type: o.v })}
+                  className={`h-10 rounded-md border px-4 text-[12px] font-semibold uppercase tracking-[0.14em] transition-colors ${
+                    formState.type === o.v
+                      ? "border-salvia bg-salvia text-tinta"
+                      : "border-linea text-muted-foreground hover:text-beige"
+                  }`}
+                >
+                  {o.t}
+                </button>
+              ))}
             </div>
-          </motion.div>
-
+            <input
+              type="text"
+              placeholder="Nombre"
+              value={formState.name}
+              onChange={(e) => setFormState({ ...formState, name: e.target.value })}
+              className={campo}
+              required
+            />
+            <input
+              type="email"
+              placeholder="Email"
+              value={formState.email}
+              onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+              className={campo}
+              required
+            />
+            <textarea
+              placeholder="Mensaje"
+              value={formState.message}
+              onChange={(e) => setFormState({ ...formState, message: e.target.value })}
+              className={`${campo} md:col-span-2`}
+              rows={6}
+              required
+            />
+            <div className="flex flex-wrap items-center gap-4 md:col-span-2">
+              <button
+                disabled={estado === "enviando"}
+                className="flex h-12 items-center gap-3 rounded-md bg-beige px-6 text-[13px] font-semibold uppercase tracking-[0.14em] text-tinta transition-opacity hover:opacity-90 disabled:opacity-60"
+              >
+                {estado === "enviado" ? (
+                  <>
+                    <Check className="h-4 w-4" /> Enviado
+                  </>
+                ) : (
+                  <>
+                    {estado === "enviando" ? "Enviando…" : "Enviar mensaje"} <ArrowRight className="h-4 w-4" />
+                  </>
+                )}
+              </button>
+              {estado === "enviado" && <p className="text-sm text-salvia">¡Gracias! Te respondemos pronto.</p>}
+              {estado === "error" && (
+                <p className="text-sm text-beige/80">No se pudo enviar. Probá de nuevo o escribinos por WhatsApp.</p>
+              )}
+            </div>
+          </form>
         </div>
       </div>
     </section>

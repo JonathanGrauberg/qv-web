@@ -3,203 +3,145 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { Button } from "@/components/ui/button";
-import { ArrowRight, Star } from "lucide-react";
+import { ArrowRight, FileText } from "lucide-react";
 
-const initialProducts = [
+const destacados = [
   {
-    id: 3,
-    name: "Billeteras de Cuero",
-    price: "$12.000",
-    description:
-      "Cuero 100% auténtico con diseño elegante y funcional.",
-    image: "/images/billetera-padre.png",
-    thumb: "/images/mate-3.jpg",
+    id: 1,
+    name: "Torpedo Alpaca Cincelada",
+    price: "$33.500",
+    description: "Interior de calabaza, forro de cuero vacuno y virola de alpaca cincelada.",
+    image: "/images/Mate-hero.png",
   },
   {
     id: 2,
-    name: "Torpedo Alpaca Cincelada",
-    price: "$34.000",
-    description:
-      "Es un ícono de la orfebrería Argentina, destacando por su forma robusta, interior de calabaza natural y forro de cuero vacuno premium.",
-    image: "/images/Mate-hero.png",
-    thumb: "/images/mate-1.jpg",
-    
+    name: "Billeteras de Cuero",
+    price: "$12.000",
+    description: "Cuero 100% auténtico, con diseño simple y duradero.",
+    image: "/images/billetera-padre.png",
   },
-  
 ];
 
-// 🔥 helper para rotar tipo “mazo”
-const rotate = (arr: typeof initialProducts, step = 1) => {
-  return [...arr.slice(step), ...arr.slice(0, step)];
-};
+const datos = [
+  { valor: "70+", texto: "Productos en stock" },
+  { valor: "Láser", texto: "Grabado personalizado" },
+  { valor: "Paraná", texto: "Buenos Aires 260" },
+];
 
 export function Hero() {
-  const [products, setProducts] = useState(initialProducts);
+  const [activo, setActivo] = useState(0);
+  const p = destacados[activo];
 
-  const activeProduct = products[0];
-
-  const handleNext = () => setProducts((prev) => rotate(prev, 1));
-  const handlePrev = () => setProducts((prev) => rotate(prev, 2));
-
-  const handleSelect = (index: number) => {
-    setProducts((prev) => rotate(prev, index));
+  const irAProductos = () => {
+    const el = document.getElementById("productos");
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 72, behavior: "smooth" });
   };
 
   return (
-    <section className="relative min-h-screen overflow-hidden pt-12">
-      
-      {/* Background */}
-      <div className="absolute inset-0 opacity-30">
-        <div
-          className="h-full w-full"
-          style={{
-            backgroundImage: "url('/images/fondo-logo-claro.png')",
-            backgroundRepeat: "no repeat",
-            backgroundSize: "1920px",
-            backgroundAttachment: "fixed", // 👈 clave
-            maskImage:
-              "linear-gradient(to bottom, rgba(0,0,0,1) 40%, rgba(0,0,0,0))",
-            WebkitMaskImage:
-              "linear-gradient(to bottom, rgba(0,0,0,1) 40%, rgba(0,0,0,0))",
-          }}
-        />
-      </div>
+    <section id="inicio" className="border-b border-linea pt-16">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 lg:grid-cols-12">
+        {/* IZQUIERDA */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="flex flex-col justify-between px-4 py-14 md:px-8 lg:col-span-7 lg:border-r lg:border-linea lg:py-20"
+        >
+          <div>
+            <p className="rotulo mb-8">Showroom de mates · Edición fiestas</p>
 
-      <div className="relative mx-auto max-w-7xl px-4 py-12 md:py-20">
-        <div className="grid items-center gap-12 lg:grid-cols-2">
-
-          {/* LEFT */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center lg:text-left"
-          >
-            <p className="mb-2 text-sm font-medium uppercase tracking-widest text-muted-foreground">
-              Ya sabés qué regalar estas fiestas..
-            </p>
-
-            <h1 className="mb-6 font-display text-5xl leading-tight tracking-tight md:text-7xl lg:text-8xl">
-              <span className="text-foreground">{"Una Navidad bien "}</span>
-              <span className="mt-[-10] text-verde-oscuro">MATERA</span>
+            <h1 className="font-display text-[19vw] leading-[0.85] text-beige sm:text-8xl lg:text-[8.5rem]">
+              Una Navidad
+              <br />
+              bien <span className="text-salvia">matera</span>
             </h1>
 
-            {/* CONTENIDO */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeProduct.id}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                className="mb-8 rounded-2xl bg-card/50 p-6 backdrop-blur-sm"
+            <p className="mt-8 max-w-md text-base leading-relaxed text-muted-foreground md:text-lg">
+              Mates, bombillas y materas elegidos uno por uno. Regalá algo que se usa todos los días.
+            </p>
+
+            <div className="mt-10 flex flex-wrap gap-3">
+              <button
+                onClick={irAProductos}
+                className="flex h-12 items-center gap-3 rounded-md bg-beige px-6 text-[13px] font-semibold uppercase tracking-[0.14em] text-tinta transition-opacity hover:opacity-90"
               >
-                <h2 className="mb-2 font-display text-2xl text-foreground">
-                  {activeProduct.name}
-                </h2>
+                Ver productos <ArrowRight className="h-4 w-4" />
+              </button>
+              <a
+                href="/catalogo/catalogo-quede-verde.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-12 items-center gap-3 rounded-md border border-linea px-6 text-[13px] font-semibold uppercase tracking-[0.14em] text-beige transition-colors hover:border-salvia"
+              >
+                <FileText className="h-4 w-4" /> Catálogo
+              </a>
+            </div>
+          </div>
 
-                <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
-                  {activeProduct.description}
-                </p>
+          <dl className="mt-16 grid grid-cols-3 border-t border-linea">
+            {datos.map((d, i) => (
+              <div key={d.texto} className={`pt-5 ${i > 0 ? "border-l border-linea pl-4" : ""}`}>
+                <dt className="font-display text-3xl text-beige md:text-4xl">{d.valor}</dt>
+                <dd className="mt-1 text-[11px] uppercase tracking-[0.14em] text-muted-foreground">{d.texto}</dd>
+              </div>
+            ))}
+          </dl>
+        </motion.div>
 
-                <div className="mb-4 flex items-center justify-center gap-2 lg:justify-start">
-                  <div className="flex items-center gap-1">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="h-4 w-4 fill-beige text-beige" />
-                    ))}
-                  </div>
-
-                  <span className="text-sm text-muted-foreground">
-                    Mejor valorado
-                  </span>
-
-                  <span className="font-display text-2xl text-foreground">
-                    {activeProduct.price}
-                  </span>
-                </div>
-
-                
-              </motion.div>
-            </AnimatePresence>
-
-            {/* MINIATURAS */}
-            <div className="flex items-center justify-center gap-4 lg:justify-start">
-              {products.map((product, index) => (
-                <motion.button
-                  key={product.id}
-                  onClick={() => handleSelect(index)}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: 0.2 + index * 0.1 }}
-                  className={`relative h-16 w-16 overflow-hidden rounded-xl border-2 transition-all hover:scale-110 ${
-                    index === 0
-                      ? "border-verde-claro opacity-100 shadow-[0_0_15px_rgba(134,239,172,0.3)]"
-                      : "border-transparent opacity-40 hover:opacity-100"
+        {/* DERECHA */}
+        <div className="flex flex-col border-t border-linea lg:col-span-5 lg:border-t-0">
+          <div className="relative flex-1 bg-panel">
+            <div className="absolute left-4 top-4 z-10 flex gap-2 md:left-6 md:top-6">
+              {destacados.map((d, i) => (
+                <button
+                  key={d.id}
+                  onClick={() => setActivo(i)}
+                  className={`h-8 w-10 rounded-sm text-[11px] font-semibold transition-colors ${
+                    i === activo ? "bg-beige text-tinta" : "border border-linea text-muted-foreground hover:text-beige"
                   }`}
                 >
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    fill
-                    className="object-cover"
-                  />
-                </motion.button>
+                  0{i + 1}
+                </button>
               ))}
             </div>
-          </motion.div>
 
-          {/* RIGHT */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative"
-          >
-            <div className="relative mx-auto aspect-square max-w-md lg:max-w-none">
-
-              {/* CAPAS INTERACTIVAS */}
+            <AnimatePresence mode="wait">
               <motion.div
-                onClick={handlePrev}
-                className="absolute inset-0 rotate-6 rounded-3xl bg-verde-claro/20 cursor-pointer"
-                whileHover={{ scale: 0.95 }}
-              />
+                key={p.id}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -16 }}
+                transition={{ duration: 0.35 }}
+                className="relative aspect-square w-full lg:absolute lg:inset-0 lg:aspect-auto"
+              >
+                <Image
+                  src={p.image}
+                  alt={p.name}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
+                />
+              </motion.div>
+            </AnimatePresence>
+          </div>
 
-              <motion.div
-                onClick={handleNext}
-                className="absolute inset-0 -rotate-3 rounded-3xl bg-beige/10 cursor-pointer"
-                whileHover={{ scale: 0.97 }}
-              />
-
-              {/* IMAGEN PRINCIPAL */}
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeProduct.id}
-                  initial={{ opacity: 0, scale: 0.95, y: 20 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 1.05, y: -20 }}
-                  transition={{ duration: 0.4 }}
-                  className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-verde-claro to-verde-oscuro p-8 z-10"
-                >
-                  <Image
-                    src={activeProduct.image}
-                    alt={activeProduct.name}
-                    width={500}
-                    height={500}
-                    className="relative z-10 mx-auto drop-shadow-2xl rounded-xl"
-                    priority
-                  />
-
-                  <div className="absolute right-4 top-1/2 -translate-y-1/2 rotate-90 origin-center">
-                    <span className="font-display text-4xl tracking-widest text-beige/30 md:text-6xl">
-                      MATE MATE MATE
-                    </span>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-
-            </div>
-          </motion.div>
-
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={p.id}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="flex items-end justify-between gap-4 border-t border-linea px-4 py-6 md:px-6"
+            >
+              <div>
+                <p className="rotulo mb-2">Destacado</p>
+                <h2 className="font-display text-3xl leading-none text-beige">{p.name}</h2>
+                <p className="mt-2 max-w-xs text-sm text-muted-foreground">{p.description}</p>
+              </div>
+              <span className="shrink-0 font-display text-3xl text-salvia">{p.price}</span>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </section>

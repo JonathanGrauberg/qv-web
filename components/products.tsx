@@ -1,197 +1,140 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import Image from "next/image";
+import { useState, useEffect, useRef } from "react";
+import { MessageCircle, Sparkles } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
-import { products, Product } from "@/data/products";
-import { AddToCartButton } from "@/components/add-to-cart-button";
-import { SaleBadge } from "@/components/sale-badge";
-import { ChristmasHat } from "@/components/christmas-hat";
+import { products } from "@/data/products";
+import { categories } from "@/data/categories";
+import { ProductCard } from "@/components/product-card";
 
-const categories = ["Mates", "Bombillas", "Materas", "Vasos", "Termos", "Yerberas", "Accesorios"];
+const WHATSAPP = "https://wa.me/5493433005942?text=Hola!%20Tengo%20una%20consulta%20%F0%9F%A7%89";
 
 export function Products() {
-  const [activeCategory, setActiveCategory] = useState("Mates");
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [itemsPerView, setItemsPerView] = useState(4);
+  const [activeCategory, setActiveCategory] = useState<string>("Mates");
+  const { cart } = useCart();
+  const enCarrito = cart.reduce((a, i) => a + i.quantity, 0);
+  const seccionRef = useRef<HTMLElement>(null);
+  const chipsRef = useRef<HTMLUListElement>(null);
 
-  const { addToCart } = useCart();
+  const pidioCambio = useRef(false);
+
+  const elegir = (cat: string) => {
+    pidioCambio.current = true;
+    setActiveCategory(cat);
+  };
+
+  // Después de cambiar de categoría: volvemos al principio de la grilla (si estábamos más abajo)
+  // y, en celular, centramos el botón elegido dentro de la fila deslizable.
+  useEffect(() => {
+    if (!pidioCambio.current) return;
+    pidioCambio.current = false;
+    const escritorio = window.matchMedia("(min-width: 1024px)").matches;
+    const ancla = escritorio ? seccionRef.current : chipsRef.current;
+    if (ancla) {
+      const y = ancla.getBoundingClientRect().top + window.pageYOffset - (escritorio ? 64 : 80);
+      if (window.pageYOffset > y) window.scrollTo({ top: y, behavior: "instant" as ScrollBehavior });
+    }
+    const ul = chipsRef.current;
+    const chip = ul?.querySelector<HTMLElement>(`[data-cat="${activeCategory}"]`);
+    if (!escritorio && ul && chip) {
+      const desde = chip.getBoundingClientRect().left - ul.getBoundingClientRect().left + ul.scrollLeft;
+      ul.scrollLeft = desde - (ul.clientWidth - chip.offsetWidth) / 2;
+    }
+  }, [activeCategory]);
 
   useEffect(() => {
-    const update = () => {
-      setItemsPerView(window.innerWidth < 640 ? 1 : 4);
-    };
-    update();
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, []);
-
-  useEffect(() => {
-    const handler = (e: Event) => {
-      const cat = (e as CustomEvent<string>).detail;
-      setActiveCategory(cat);
-      setCurrentIndex(0);
-    };
-
+    const handler = (e: Event) => setActiveCategory((e as CustomEvent<string>).detail);
     window.addEventListener("setProductCategory", handler);
     return () => window.removeEventListener("setProductCategory", handler);
   }, []);
 
-  const filtered = products.filter(p => p.category === activeCategory);
-
-  const getFinalPrice = (product: Product) => {
-    if (!product.discount) return product.price;
-    return product.price - (product.price * product.discount) / 100;
-  };
+  const filtered = products.filter((p) => p.category === activeCategory);
+  const cuenta = (c: string) => products.filter((p) => p.category === c).length;
 
   return (
-    <section id="productos" className="py-20">
-      <div className="mx-auto max-w-7xl px-4">
-
-        {/* 🎨 ESTILOS */}
-        <style>{`
-          .cart-glow:hover::before {
-            opacity: 1;
-            filter: blur(8px);
-          }
-
-          .cart-glow > * {
-            position: relative;
-            z-index: 1;
-          }
-
-        `}</style>
-
-        {/* CATEGORY TABS */}
-        <div className="mb-8 flex flex-wrap items-center justify-center gap-2">
-          {categories.map(cat => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`rounded-full px-6 py-2 text-sm font-medium transition-all ${
-                activeCategory === cat
-                  ? "bg-verde-claro text-beige"
-                  : "border border-border bg-transparent text-foreground hover:bg-verde-claro/20"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-
-        <p className="mb-8 text-center text-sm text-muted-foreground">
-          Mostrando {filtered.length} productos
-        </p>
-
-        {/* GRID */}
-        <div className="flex w-full gap-6 overflow-x-auto pb-8 snap-x snap-mandatory scrollbar-hide sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible sm:pb-0">
-          {filtered.map((product) => {
-            return (
+    <section id="productos" ref={seccionRef} className="border-b border-linea">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 lg:grid-cols-[280px_1fr]">
+        {/* BARRA LATERAL */}
+        <aside className="min-w-0 border-b border-linea px-4 py-8 md:px-8 lg:border-b-0 lg:border-r lg:py-12">
+          <div className="lg:sticky lg:top-24">
+            <p className="rotulo">Tu pedido</p>
+            <p className="mt-4 font-display text-5xl leading-none text-beige">
+              {enCarrito} {enCarrito === 1 ? "producto" : "productos"}
+            </p>
+            <p className="mt-1 text-sm text-muted-foreground">en el carrito</p>
+            <div className="mt-5 h-1 w-full rounded-full bg-panel-2">
               <div
-                key={product.id}
-                className={`
-                  min-w-[85%] snap-center shrink-0 sm:min-w-0
-                  group relative w-full overflow-hidden rounded-2xl p-4 transition-all
-                  border border-border bg-card
-                  ${product.featured ? "ring-2 ring-verde-claro" : ""}
-                  ${product.outOfStock ? "opacity-60" : "hover:border-verde-claro"}
-                `}
-              >
+                className="h-1 rounded-full bg-salvia transition-all duration-500"
+                style={{ width: `${Math.min(100, enCarrito * 20)}%` }}
+              />
+            </div>
 
-                {/* BADGES */}
-                {product.featured && (
-                  <span className="absolute left-4 top-4 z-10 rounded-full bg-verde-claro px-3 py-1 text-xs text-beige">
-                    Destacado
-                  </span>
-                )}
-
-                {product.christmas && (
-                  <ChristmasHat className="-right-1 -top-2 h-14 w-16" />
-                )}
-
-                {product.discount && (
-                  <span className={`absolute right-4 z-10 ${product.christmas ? "top-14" : "top-4"} rounded-full bg-yellow-500 px-3 py-1 text-xs text-white`}>
-                    -{product.discount}%
-                  </span>
-                )}
-
-                {(product.sale || product.discount) && !product.outOfStock && (
-                  <SaleBadge />
-                )}
-
-
-                {/* AGOTADO */}
-                {product.outOfStock && (
-                  <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/50">
-                    <span className="text-lg font-bold px-4 py-2 rounded-lg text-white">
-                      AGOTADO
-                    </span>
-                  </div>
-                )}
-
-                {/* IMAGE */}
-                <div className="relative mb-4 aspect-square overflow-hidden rounded-xl bg-muted">
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    fill
-                    draggable={false}
-                    className="object-cover transition-transform duration-300 group-hover:scale-110"
-                  />
-                </div>
-
-                {/* NAME */}
-                <h3 className="mb-2 font-display text-xl">
-                  {product.name}
-                </h3>
-
-                {/* OPTIONS */}
-                <div className="mb-3 flex flex-wrap gap-1">
-                  {product.options.map(option => (
-                    <span
-                      key={option}
-                      className="rounded-md border border-border px-2 py-0.5 text-xs text-muted-foreground"
+            {/* CATEGORÍAS: lista en escritorio, carrusel en celular */}
+            <p className="rotulo mt-10 hidden lg:block">Categorías</p>
+            <ul ref={chipsRef} className="scrollbar-hide -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:mt-4 lg:flex-col lg:gap-0 lg:overflow-visible lg:px-0">
+              {categories.map((cat, i) => {
+                const activa = cat === activeCategory;
+                return (
+                  <li key={cat} className="shrink-0">
+                    <button
+                      data-cat={cat}
+                      onClick={() => elegir(cat)}
+                      className={`flex w-full items-center gap-3 rounded-md border px-4 py-2 text-sm transition-colors lg:rounded-none lg:border-0 lg:border-b lg:border-linea lg:px-0 lg:py-3 ${
+                        activa
+                          ? "border-salvia bg-salvia text-tinta lg:bg-transparent lg:text-beige"
+                          : "border-linea text-muted-foreground hover:text-beige"
+                      }`}
                     >
-                      {option}
-                    </span>
-                  ))}
-                </div>
-
-                {/* PRICE + CART */}
-                <div className="flex items-center justify-between">
-                  <div className="flex flex-col">
-                    {product.discount ? (
-                      <>
-                        <span className="text-sm text-muted-foreground line-through">
-                          ${product.price.toLocaleString("es-AR")}
-                        </span>
-                        <span className="text-xl text-red-500 font-bold">
-                          ${getFinalPrice(product).toLocaleString("es-AR")}
-                        </span>
-                      </>
-                    ) : (
-                      <span className="text-xl font-bold">
-                        ${product.price.toLocaleString("es-AR")}
+                      <span
+                        className={`hidden h-7 w-7 items-center justify-center rounded-sm text-[11px] font-semibold lg:flex ${
+                          activa ? "bg-salvia text-tinta" : "bg-panel-2 text-muted-foreground"
+                        }`}
+                      >
+                        {String(i + 1).padStart(2, "0")}
                       </span>
-                    )}
-                  </div>
+                      <span className="font-medium">{cat}</span>
+                      <span className="ml-auto hidden text-xs text-muted-foreground lg:inline">{cuenta(cat)}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
 
-                  {!product.outOfStock && (
-                    
-                      <AddToCartButton product={product} />
-                    
-                  )}
-                </div>
+            <div className="mt-10 hidden rounded-lg border border-linea p-5 lg:block">
+              <Sparkles className="h-5 w-5 text-salvia" />
+              <p className="mt-3 font-medium text-beige">Hecho a mano</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                Cada mate es artesanal: color y vetas pueden variar respecto de la foto.
+              </p>
+            </div>
 
-                <p className="mt-2 text-[11px] text-muted-foreground italic">
-                  Producto artesanal • Puede variar
-                </p>
+            <a
+              href={WHATSAPP}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 hidden items-center gap-3 rounded-lg border border-linea px-5 py-4 text-sm font-medium text-beige transition-colors hover:border-salvia lg:flex"
+            >
+              <MessageCircle className="h-5 w-5 text-salvia" /> ¿Necesitás ayuda?
+            </a>
+          </div>
+        </aside>
 
-              </div>
-            );
-          })}
+        {/* GRILLA */}
+        <div className="min-w-0 px-4 py-10 md:px-8 lg:py-12">
+          <div className="mb-8 flex items-end justify-between gap-4 border-b border-linea pb-6">
+            <div>
+              <p className="rotulo mb-3">Catálogo</p>
+              <h2 className="font-display text-6xl leading-[0.85] text-beige md:text-8xl">{activeCategory}</h2>
+            </div>
+            <p className="pb-1 text-sm text-muted-foreground">{filtered.length} productos</p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 md:gap-4 xl:grid-cols-3">
+            {filtered.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
         </div>
-
       </div>
     </section>
   );

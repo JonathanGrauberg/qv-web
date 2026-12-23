@@ -2,18 +2,16 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ShoppingCart, Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ShoppingBag, Menu, X } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
 import { CartModal } from "@/components/cart-modal";
 
 const navItems = [
   { label: "Inicio", href: "inicio" },
-  { label: "Productos", href: "productos", highlight: true },
+  { label: "Productos", href: "productos" },
   { label: "Nosotros", href: "nosotros" },
   { label: "Contacto", href: "contacto" },
 ];
-
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -22,40 +20,22 @@ export function Header() {
   const { cart } = useCart();
   const cartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
 
-  // 🔥 SCROLL PRO (sin # y siempre funciona)
   const scrollToSection = (id: string) => {
     if (id === "inicio") {
       window.scrollTo({ top: 0, behavior: "smooth" });
       window.history.replaceState(null, "", window.location.pathname);
       return;
     }
-
     const el = document.getElementById(id);
     if (!el) return;
-
-    const yOffset = -110;
-    const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-
+    const y = el.getBoundingClientRect().top + window.pageYOffset - 72;
     window.scrollTo({ top: y, behavior: "smooth" });
-
     window.history.replaceState(null, "", window.location.pathname);
   };
-
-  
 
   return (
     <>
       <style>{`
-        /* Navbar: verde de la marca, translúcido y tranqui */
-        .nav-campo {
-          background: rgba(30, 69, 56, 0.82);
-          backdrop-filter: blur(6px);
-          -webkit-backdrop-filter: blur(6px);
-          border: 1px solid rgba(220, 206, 182, 0.15);
-          box-shadow: 0 6px 20px rgba(17, 51, 44, 0.25);
-        }
-
-        /* Logo pintado en beige para que se lea sobre el verde */
         .nav-logo {
           display: block;
           aspect-ratio: 2313 / 1363;
@@ -63,112 +43,88 @@ export function Header() {
           -webkit-mask: url('/images/icono-navbar.png') center / contain no-repeat;
           mask: url('/images/icono-navbar.png') center / contain no-repeat;
         }
-
-        @keyframes pulse-highlight {
-          0% { transform: scale(1); }
-          50% { transform: scale(1.08); text-shadow: 0 0 10px rgba(220, 206, 182, 0.35); }
-          100% { transform: scale(1); }
-        }
-
-        .animate-titileo {
-          animation: pulse-highlight 1.8s infinite;
-          display: inline-block;
-          font-weight: 900 !important;
-        }
-
       `}</style>
 
-      <header className="fixed top-0 left-0 right-0 z-50 px-2 py-4">
-        <nav className="mx-auto max-w-7xl">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-linea bg-tinta">
+        <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:px-8">
+          {/* LOGO */}
+          <button onClick={() => scrollToSection("inicio")} aria-label="Quedé Verde - Inicio">
+            <span className="nav-logo h-8 md:h-9" role="img" aria-label="Quedé Verde" />
+          </button>
 
-          <div className="nav-campo flex items-center justify-between rounded-full px-3 md:px-6 py-2">
+          {/* NAV DESKTOP */}
+          <ul className="hidden items-center gap-10 lg:flex">
+            {navItems.map((item, i) => (
+              <li key={item.label}>
+                <button
+                  onClick={() => scrollToSection(item.href)}
+                  className="flex items-baseline gap-2 text-[13px] font-medium uppercase tracking-[0.16em] text-beige/80 transition-colors hover:text-beige"
+                >
+                  <span className="text-[10px] text-salvia">0{i + 1}</span>
+                  {item.label}
+                </button>
+              </li>
+            ))}
+          </ul>
 
-            {/* LOGO */}
-            <div className="flex items-center gap-2 md:gap-4">
-              <button onClick={() => scrollToSection("inicio")} aria-label="Quedé Verde - Inicio">
-                <span className="nav-logo h-7 md:h-9" role="img" aria-label="Quedé Verde" />
-              </button>
-            </div>
-
-            {/* NAV DESKTOP */}
-            <ul className="hidden lg:flex items-center gap-4">
-              {navItems.map((item) => (
-                <li key={item.label}>
-                  <button
-                    onClick={() => scrollToSection(item.href)}
-                    className={`cursor-pointer text-sm font-bold text-beige px-3 py-1 rounded-full 
-                  relative transition-all duration-200 
-                  after:absolute after:left-1/2 after:bottom-0 after:h-[2px] after:w-0 
-                  after:bg-beige after:transition-all after:duration-300 after:-translate-x-1/2
-                  hover:after:w-3/4 hover:scale-105 active:scale-95 ${
-                    item.highlight ? "animate-titileo" : ""
-                  }`}
-                  >
-                    {item.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-
-            {/* DERECHA */}
-            <div className="flex items-center gap-2 md:gap-4">
-
-              <Button
-                variant="ghost"
-                size="icon"
-                className="relative h-10 w-10 rounded-full bg-beige/10 text-beige hover:bg-beige hover:text-verde-oscuro"
-                onClick={() => setIsCartOpen(true)}
+          {/* DERECHA */}
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setIsCartOpen(true)}
+              aria-label="Abrir carrito"
+              className="relative flex h-10 items-center gap-2 rounded-md border border-linea px-3 text-beige transition-colors hover:border-salvia"
+            >
+              <ShoppingBag className="h-[18px] w-[18px]" />
+              <span className="hidden text-[12px] font-medium uppercase tracking-[0.14em] sm:inline">
+                Carrito
+              </span>
+              <span
+                className={`flex h-5 min-w-5 items-center justify-center rounded-sm px-1 text-[11px] font-bold ${
+                  cartCount > 0 ? "bg-salvia text-tinta" : "bg-panel-2 text-muted-foreground"
+                }`}
               >
-                <ShoppingCart className="h-5 w-5" />
-                {cartCount > 0 && (
-                  <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-beige text-[10px] font-bold text-verde-oscuro border-2 border-verde-oscuro">
-                    {cartCount}
-                  </span>
-                )}
-              </Button>
+                {cartCount}
+              </span>
+            </button>
 
-              <Button
-                variant="ghost"
-                size="icon"
-                className="lg:hidden h-10 w-10 rounded-full text-beige hover:bg-beige/10 hover:text-beige"
-                onClick={() => setIsOpen(!isOpen)}
-              >
-                {isOpen ? <X /> : <Menu />}
-              </Button>
-            </div>
+            <button
+              className="flex h-10 w-10 items-center justify-center rounded-md border border-linea text-beige lg:hidden"
+              onClick={() => setIsOpen(!isOpen)}
+              aria-label="Menú"
+            >
+              {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
           </div>
-
-          {/* MOBILE MENU */}
-          <AnimatePresence>
-            {isOpen && (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                className="nav-campo mt-3 rounded-3xl p-6 lg:hidden text-center"
-              >
-
-                <ul className="flex flex-col gap-4">
-                  {navItems.map((item) => (
-                    <li key={item.label}>
-                      <button
-                        onClick={() => {
-                          scrollToSection(item.href);
-                          setIsOpen(false);
-                        }}
-                        className={`text-xl font-bold text-beige block py-2 ${
-                          item.highlight ? "animate-titileo" : ""
-                        }`}
-                      >
-                        {item.label}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            )}
-          </AnimatePresence>
         </nav>
+
+        {/* MOBILE MENU */}
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              className="overflow-hidden border-t border-linea bg-tinta lg:hidden"
+            >
+              <ul className="flex flex-col px-4 py-2">
+                {navItems.map((item, i) => (
+                  <li key={item.label} className="border-b border-linea last:border-0">
+                    <button
+                      onClick={() => {
+                        scrollToSection(item.href);
+                        setIsOpen(false);
+                      }}
+                      className="flex w-full items-baseline gap-3 py-4 font-display text-3xl text-beige"
+                    >
+                      <span className="font-sans text-xs text-salvia">0{i + 1}</span>
+                      {item.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
 
       <CartModal isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
