@@ -6,6 +6,7 @@ import { Marquee } from "@/components/marquee";
 import { Popular } from "@/components/popular";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
+import { ChatAyuda } from "@/components/chat-ayuda";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
       <Popular />
       <Contact />
       <Footer />
+      <ChatAyuda />
     </main>
   );
 }

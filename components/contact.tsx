@@ -145,7 +145,19 @@ export function Contact() {
               </button>
               {estado === "enviado" && <p className="text-sm text-salvia">¡Gracias! Te respondemos pronto.</p>}
               {estado === "error" && (
-                <p className="text-sm text-beige/80">No se pudo enviar. Probá de nuevo o escribinos por WhatsApp.</p>
+                <p className="text-sm text-beige/80">
+                  No se pudo enviar.{" "}
+                  <a
+                    href={`https://wa.me/5493433005942?text=${encodeURIComponent(
+                      `Hola! Soy ${formState.name || "..."}. ${formState.message}`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-salvia underline underline-offset-4"
+                  >
+                    Mandalo por WhatsApp
+                  </a>
+                </p>
               )}
             </div>
           </form>
